@@ -1,9 +1,24 @@
-# Gym Progress Tracker — Milestone 1
-Author: Lan Nguyen
-The CSV files contain sample data from my capstone proposal.
-Requires Python 3; opening the notebook also requires Jupyter/ipykernel.
-Keep the data folder beside gym_tracker.py.
-To run the script: python gym_tracker.py
-It prints two SELF-CHECK results and answers three workout questions.
-Alternatively, open milestone1.ipynb and select a Python 3 kernel.
-Restart the kernel, Run All, and save to keep the outputs.
+# Gym Progress Tracker
+
+Local only for Milestone 2; deployment is planned for the final package.
+The app uses sample workout data from my capstone proposal.
+
+## Run locally
+1. Install Python 3 and Flask: `python -m pip install flask`
+2. Open a terminal in the project folder.
+3. Run `python migrate.py` to create and seed the SQLite database.
+4. Run `python -m flask --app app run`.
+5. Open http://127.0.0.1:5000/
+
+## Pages to visit
+- Home: view all recorded sessions.
+- View exercise status: see each lift's status.
+- View lifting progress: compare first and latest weights.
+- View weeks with no recorded sessions: find missing weeks.
+- Use Back to sessions to return home.
+
+## Checks and design
+Run `python check_db.py` after importing the supplied sample data.
+WorkoutDB is a Facade for SQLite access.
+sessions_by_exercise is an Adapter from database rows to session lists.
+To rerun the Milestone 1 analysis, open milestone1.ipynb, Restart and Run All.

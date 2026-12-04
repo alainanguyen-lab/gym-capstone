@@ -1,0 +1,10 @@
+<h1>Gym Progress Tracker</h1>
+<p>Total sessions: {{ sessions|length }}</p>
+<ul>
+    {% for exercise, date, value, kind in sessions %}
+        <li>{{ exercise }} — {{ date }}: {{ value }} {{ kind }}</li>
+    {% endfor %}
+</ul>
+<p><a href="/status">View exercise status</a></p>
+<p><a href="/skipped">View weeks with no recorded sessions</a></p>
+<p><a href="/progress">View lifting progress</a></p>

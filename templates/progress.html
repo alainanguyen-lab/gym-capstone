@@ -1,0 +1,13 @@
+<h1>Lifting Progress</h1>
+<p>Weight change from the first to the latest recorded session.</p>
+
+<ul>
+    {% for exercise, first, latest, change in results %}
+        <li>
+            {{ exercise }}: {{ first }} → {{ latest }} lbs.
+            Change: {{ change }} lbs.
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="/">Back to sessions</a>

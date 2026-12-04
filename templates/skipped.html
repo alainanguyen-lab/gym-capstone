@@ -1,0 +1,12 @@
+<h1>Weeks With No Recorded Sessions</h1>
+<p>Each date below is the Monday of a week with no recorded workouts.</p>
+
+<ul>
+    {% for week in weeks %}
+        <li>Week starting {{ week }}</li>
+    {% else %}
+        <li>No missing weeks between the first and last recorded sessions.</li>
+    {% endfor %}
+</ul>
+
+<a href="/">Back to sessions</a>
