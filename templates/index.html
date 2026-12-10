@@ -1,4 +1,35 @@
 <h1>Gym Progress Tracker</h1>
+<h2>Log a workout session</h2>
+<p>Enter the heaviest weight for a lifting session, or the duration of a timed exercise.</p>
+{% if error %}
+<p role="alert">{{ error }}</p>
+{% endif %}
+<form action="{{ url_for('add_session') }}" method="post">
+    <p>
+        <label for="exercise">Exercise</label>
+        <input id="exercise" name="exercise" maxlength="100" required
+               value="{{ form.get('exercise', '') }}" placeholder="Squat or Abs">
+    </p>
+    <p>
+        <label for="date">Session date</label>
+        <input id="date" name="date" type="date" required
+               value="{{ form.get('date', '') }}">
+    </p>
+    <p>
+        <label for="value">Weight or duration</label>
+        <input id="value" name="value" type="number" min="0" step="any" required
+               value="{{ form.get('value', '') }}">
+    </p>
+    <p>
+        <label for="kind">Unit</label>
+        <select id="kind" name="kind" required>
+            <option value="lbs" {% if form.get('kind', 'lbs') == 'lbs' %}selected{% endif %}>lbs</option>
+            <option value="minutes" {% if form.get('kind') == 'minutes' %}selected{% endif %}>minutes</option>
+        </select>
+    </p>
+    <button type="submit">Save session</button>
+</form>
+
 <p>Total sessions: {{ sessions|length }}</p>
 <ul>
     {% for exercise, date, value, kind in sessions %}
