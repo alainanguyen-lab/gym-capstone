@@ -1,6 +1,10 @@
 # Gym Progress Tracker
 
-Local only for Milestone 2; deployment is planned for the final package.
+## Live app
+https://lannguyen141.pythonanywhere.com
+
+The app is hosted on PythonAnywhere.
+The online app and local app use separate SQLite databases.
 The app uses sample workout data from my capstone proposal.
 
 ## Run locally
