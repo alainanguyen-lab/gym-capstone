@@ -1,4 +1,20 @@
 <h1>Gym Progress Tracker</h1>
+<h2>Add a workout</h2>
+
+<form action="/sessions" method="post">
+    <label for="exercise">Exercise:</label>
+    <input id="exercise" name="exercise" type="text" required>
+    <label for="date">Date:</label>
+    <input id="date" name="date" type="date" required>
+    <label for="value">Weight or minutes:</label>
+    <input id="value" name="value" type="number" min="0.01" step="any" required>
+    <label for="kind">Unit:</label>
+    <select id="kind" name="kind" required>
+        <option value="lbs">lbs</option>
+        <option value="minutes">minutes</option>
+    </select>
+    <button type="submit">Save workout</button>
+</form>
 <p>Total sessions: {{ sessions|length }}</p>
 <ul>
     {% for exercise, date, value, kind in sessions %}
